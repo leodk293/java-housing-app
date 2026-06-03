@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookings</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<header th:replace="~{fragments/header :: siteHeader}"></header>
+<main class="page">
+    <section class="panel">
+        <h1>Confirmed bookings</h1>
+        <p class="notice" th:if="${param.confirmed}">Your reservation has been confirmed.</p>
+        <p class="notice" th:if="${param.reviewed}">Your review has been posted.</p>
+        <p class="error" th:if="${param.reviewDenied}">Only confirmed bookings can be reviewed.</p>
+        <p class="muted" th:if="${#lists.isEmpty(bookings)}">No confirmed bookings yet.</p>
+        <div class="table-wrap" th:unless="${#lists.isEmpty(bookings)}">
+            <table>
+                <thead>
+                <tr>
+                    <th>Accommodation</th>
+                    <th>Owner</th>
+                    <th>Confirmed</th>
+                    <th>Review</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="booking : ${bookings}">
+                    <td th:text="${booking.accommodation.name}">Listing</td>
+                    <td th:text="${booking.accommodation.owner.name}">Owner</td>
+                    <td th:text="${booking.confirmedAt}">Date</td>
+                    <td>
+                        <a class="button secondary" th:href="@{/tenant/reviews/new/{id}(id=${booking.accommodation.id})}">Leave review</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="panel" style="margin-top: 20px;">
+        <h2>Your reviews</h2>
+        <p class="muted" th:if="${#lists.isEmpty(reviews)}">No reviews yet.</p>
+        <article th:each="review : ${reviews}">
+            <h3>
+                <span th:text="${review.accommodation.name}">Accommodation</span>
+                <span th:text="${' - ' + review.rating + '/5'}"> - 5/5</span>
+            </h3>
+            <p th:text="${review.comment}">Comment</p>
+        </article>
+    </section>
+</main>
+</body>
+</html>

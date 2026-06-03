@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StayFinder</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<header th:replace="~{fragments/header :: siteHeader}"></header>
+<main class="page">
+    <section class="panel">
+        <div class="section-title">
+            <h1>Accommodation booking for owners and tenants</h1>
+            <p>Owners publish homes and availability. Tenants search, collect bookings in a cart, confirm reservations, and review completed stays.</p>
+        </div>
+        <div class="actions">
+            <a class="button" th:href="@{/tenant/search}">Search stays</a>
+            <a class="button secondary" th:if="${currentUser == null}" th:href="@{/register}">Create account</a>
+            <a class="button secondary"
+               th:if="${currentUser != null and currentUser.role.name() == 'OWNER'}"
+               th:href="@{/owner/accommodations/new}">Post accommodation</a>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-title">
+            <h1>Available accommodations</h1>
+            <p>Browse current listings, then log in as a tenant to add reservations to your cart.</p>
+        </div>
+        <div class="grid">
+            <article class="card" th:each="accommodation : ${accommodations}">
+                <img class="property-image" th:if="${accommodation.picturePath}" th:src="${accommodation.picturePath}" alt="Accommodation picture">
+                <div class="placeholder-image" th:unless="${accommodation.picturePath}">No picture</div>
+                <div class="card-body">
+                    <h2 th:text="${accommodation.name}">Accommodation</h2>
+                    <p class="price" th:text="${'$' + accommodation.price + ' / night'}">$80 / night</p>
+                    <p class="muted" th:text="${accommodation.description}">Description</p>
+                    <p class="muted">
+                        <span th:text="${accommodation.availableFrom}">2026-06-04</span>
+                        to
+                        <span th:text="${accommodation.availableTo}">2026-07-04</span>
+                    </p>
+                    <a th:href="@{/accommodations/{id}(id=${accommodation.id})}">View details</a>
+                </div>
+            </article>
+        </div>
+    </section>
+</main>
+</body>
+</html>

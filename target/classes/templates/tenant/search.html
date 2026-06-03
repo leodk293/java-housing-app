@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Accommodations</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<header th:replace="~{fragments/header :: siteHeader}"></header>
+<main class="page">
+    <section class="panel">
+        <h1>Search accommodations</h1>
+        <form th:action="@{/tenant/search}" method="get">
+            <label for="name">Accommodation name</label>
+            <div class="form-row">
+                <input id="name" name="name" th:value="${name}" placeholder="Example: studio">
+                <button type="submit">Search</button>
+            </div>
+        </form>
+    </section>
+
+    <section style="margin-top: 24px;">
+        <div class="grid">
+            <article class="card" th:each="accommodation : ${accommodations}">
+                <img class="property-image" th:if="${accommodation.picturePath}" th:src="${accommodation.picturePath}" alt="Accommodation picture">
+                <div class="placeholder-image" th:unless="${accommodation.picturePath}">No picture</div>
+                <div class="card-body">
+                    <h2 th:text="${accommodation.name}">Accommodation</h2>
+                    <p class="price" th:text="${'$' + accommodation.price + ' / night'}">$80 / night</p>
+                    <p class="muted" th:text="${accommodation.description}">Description</p>
+                    <p class="muted">
+                        <span th:text="${accommodation.availableFrom}">from</span>
+                        to
+                        <span th:text="${accommodation.availableTo}">to</span>
+                    </p>
+                    <div class="actions">
+                        <a class="button secondary" th:href="@{/accommodations/{id}(id=${accommodation.id})}">Details</a>
+                        <form th:action="@{/tenant/cart/add/{id}(id=${accommodation.id})}" method="post">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                            <button type="submit">Add to cart</button>
+                        </form>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+</main>
+</body>
+</html>

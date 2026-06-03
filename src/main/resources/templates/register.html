@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<header th:replace="~{fragments/header :: siteHeader}"></header>
+<main class="page">
+    <section class="auth-box">
+        <h1>Create account</h1>
+        <p class="error" th:if="${error}" th:text="${error}">Registration error</p>
+        <form th:action="@{/register}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <label for="name">Name</label>
+            <input id="name" name="name" required th:value="${name}" autocomplete="name">
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" required th:value="${email}" autocomplete="email">
+            <label for="password">Password</label>
+            <input id="password" type="password" name="password" required autocomplete="new-password">
+            <label for="role">Account type</label>
+            <select id="role" name="role" required>
+                <option value="TENANT" th:selected="${role == T(com.example.booking.model.Role).TENANT}">Tenant</option>
+                <option value="OWNER" th:selected="${role == T(com.example.booking.model.Role).OWNER}">Owner</option>
+            </select>
+            <div class="actions" style="margin-top: 18px;">
+                <button type="submit">Register</button>
+                <a class="button secondary" th:href="@{/login}">I already have an account</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

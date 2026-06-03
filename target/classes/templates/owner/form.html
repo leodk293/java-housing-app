@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accommodation Form</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<header th:replace="~{fragments/header :: siteHeader}"></header>
+<main class="page">
+    <section class="panel">
+        <h1 th:text="${accommodation.id == null ? 'Add accommodation' : 'Edit accommodation'}">Accommodation</h1>
+        <form th:object="${accommodation}"
+              th:action="${accommodation.id == null} ? @{/owner/accommodations} : @{/owner/accommodations/{id}(id=${accommodation.id})}"
+              method="post"
+              enctype="multipart/form-data">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <label for="name">Property name</label>
+            <input id="name" th:field="*{name}" required>
+            <label for="price">Price per night</label>
+            <input id="price" th:field="*{price}" type="number" min="0" step="0.01" required>
+            <label for="description">Description</label>
+            <textarea id="description" th:field="*{description}"></textarea>
+            <label for="picture">Property picture</label>
+            <input id="picture" name="picture" type="file" accept="image/*">
+            <div class="form-row">
+                <div>
+                    <label for="availableFrom">Available from</label>
+                    <input id="availableFrom" th:field="*{availableFrom}" type="date">
+                </div>
+                <div>
+                    <label for="availableTo">Available to</label>
+                    <input id="availableTo" th:field="*{availableTo}" type="date">
+                </div>
+            </div>
+            <div class="actions" style="margin-top: 18px;">
+                <button type="submit">Save listing</button>
+                <a class="button secondary" th:href="@{/owner/dashboard}">Cancel</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

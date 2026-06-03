@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<header th:replace="~{fragments/header :: siteHeader}"></header>
+<main class="page">
+    <section class="section-title">
+        <h1>Administrator dashboard</h1>
+        <p>Manage owners, accommodation listings, and tenant reviews.</p>
+    </section>
+
+    <section class="panel">
+        <h2>Owners</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="owner : ${owners}">
+                    <td th:text="${owner.name}">Owner</td>
+                    <td th:text="${owner.email}">owner@example.com</td>
+                    <td>
+                        <form th:action="@{/admin/owners/{id}/delete(id=${owner.id})}" method="post">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                            <button class="danger" type="submit">Delete owner</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="panel" style="margin-top: 20px;">
+        <h2>Accommodations</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Owner</th>
+                    <th>Price</th>
+                    <th>Availability</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="accommodation : ${accommodations}">
+                    <td th:text="${accommodation.name}">Listing</td>
+                    <td th:text="${accommodation.owner.name}">Owner</td>
+                    <td th:text="${'$' + accommodation.price}">$80</td>
+                    <td>
+                        <span th:text="${accommodation.availableFrom}">from</span>
+                        to
+                        <span th:text="${accommodation.availableTo}">to</span>
+                    </td>
+                    <td>
+                        <form th:action="@{/admin/accommodations/{id}/delete(id=${accommodation.id})}" method="post">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                            <button class="danger" type="submit">Delete listing</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="panel" style="margin-top: 20px;">
+        <h2>Tenant reviews</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Tenant</th>
+                    <th>Accommodation</th>
+                    <th>Rating</th>
+                    <th>Comment</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="review : ${reviews}">
+                    <td th:text="${review.tenant.name}">Tenant</td>
+                    <td th:text="${review.accommodation.name}">Listing</td>
+                    <td th:text="${review.rating + '/5'}">5/5</td>
+                    <td th:text="${review.comment}">Comment</td>
+                    <td>
+                        <form th:action="@{/admin/reviews/{id}/delete(id=${review.id})}" method="post">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                            <button class="danger" type="submit">Delete review</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>

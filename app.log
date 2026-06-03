@@ -1,0 +1,69 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------< com.example:spring-boot-mini-projet >-----------------
+[INFO] Building spring-boot-mini-projet 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:3.2.5:run (default-cli) > test-compile @ spring-boot-mini-projet >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ spring-boot-mini-projet ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 12 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ spring-boot-mini-projet ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ spring-boot-mini-projet ---
+[INFO] skip non existing resourceDirectory C:\Users\aboub\OneDrive\Bureau\spring-boot-mini-projet\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ spring-boot-mini-projet ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] <<< spring-boot:3.2.5:run (default-cli) < test-compile @ spring-boot-mini-projet <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:3.2.5:run (default-cli) @ spring-boot-mini-projet ---
+[INFO] Attaching agents: []
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.5)
+
+2026-06-03T19:47:10.096+01:00  INFO 8976 --- [spring-boot-mini-projet] [           main] com.example.booking.BookingApplication   : Starting BookingApplication using Java 26.0.1 with PID 8976 (C:\Users\aboub\OneDrive\Bureau\spring-boot-mini-projet\target\classes started by aboub in C:\Users\aboub\OneDrive\Bureau\spring-boot-mini-projet)
+2026-06-03T19:47:10.098+01:00  INFO 8976 --- [spring-boot-mini-projet] [           main] com.example.booking.BookingApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-06-03T19:47:10.838+01:00  INFO 8976 --- [spring-boot-mini-projet] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-03T19:47:10.901+01:00  INFO 8976 --- [spring-boot-mini-projet] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 53 ms. Found 4 JPA repository interfaces.
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.apache.tomcat.jni.Library in an unnamed module (file:/C:/Users/aboub/.m2/repository/org/apache/tomcat/embed/tomcat-embed-core/10.1.20/tomcat-embed-core-10.1.20.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-06-03T19:47:11.498+01:00  INFO 8976 --- [spring-boot-mini-projet] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-06-03T19:47:11.503+01:00  INFO 8976 --- [spring-boot-mini-projet] [           main] o.a.catalina.core.AprLifecycleListener   : Loaded Apache Tomcat Native library [2.0.14] using APR version [1.7.6].
+2026-06-03T19:47:11.522+01:00  INFO 8976 --- [spring-boot-mini-projet] [           main] o.a.catalina.core.AprLifecycleListener   : OpenSSL successfully initialized [OpenSSL 3.5.5 27 Jan 2026]
+2026-06-03T19:47:11.534+01:00  INFO 8976 --- [spring-boot-mini-projet] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-06-03T19:47:11.534+01:00  INFO 8976 --- [spring-boot-mini-projet] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.20]
+2026-06-03T19:47:11.601+01:00  INFO 8976 --- [spring-boot-mini-projet] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-06-03T19:47:11.602+01:00  INFO 8976 --- [spring-boot-mini-projet] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1450 ms
+2026-06-03T19:47:11.635+01:00  INFO 8976 --- [spring-boot-mini-projet] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-06-03T19:47:11.872+01:00  INFO 8976 --- [spring-boot-mini-projet] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:file:./data/accommodation-booking user=SA
+2026-06-03T19:47:11.874+01:00  INFO 8976 --- [spring-boot-mini-projet] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-06-03T19:47:11.888+01:00  INFO 8976 --- [spring-boot-mini-projet] [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:file:./data/accommodation-booking'
+2026-06-03T19:47:12.046+01:00  INFO 8976 --- [spring-boot-mini-projet] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-06-03T19:47:12.098+01:00  INFO 8976 --- [spring-boot-mini-projet] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.4.4.Final
+2026-06-03T19:47:12.126+01:00  INFO 8976 --- [spring-boot-mini-projet] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-06-03T19:47:12.558+01:00  INFO 8976 --- [spring-boot-mini-projet] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-06-03T19:47:14.042+01:00  INFO 8976 --- [spring-boot-mini-projet] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-06-03T19:47:14.114+01:00  INFO 8976 --- [spring-boot-mini-projet] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-06-03T19:47:14.944+01:00  INFO 8976 --- [spring-boot-mini-projet] [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page template: index
+2026-06-03T19:47:15.241+01:00  INFO 8976 --- [spring-boot-mini-projet] [           main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@6d2f910b, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@f451970, org.springframework.security.web.context.SecurityContextHolderFilter@5a6d4dee, org.springframework.security.web.header.HeaderWriterFilter@1ce45e18, org.springframework.web.filter.CorsFilter@4a7c8cb7, org.springframework.security.web.csrf.CsrfFilter@4babe06f, org.springframework.security.web.authentication.logout.LogoutFilter@ce8b59e, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@43414b88, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@705dc1a6, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@4a45ff31, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@32675dd4, org.springframework.security.web.access.ExceptionTranslationFilter@5812935, org.springframework.security.web.access.intercept.AuthorizationFilter@560c3758]
+2026-06-03T19:47:15.578+01:00  INFO 8976 --- [spring-boot-mini-projet] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path ''
+2026-06-03T19:47:15.586+01:00  INFO 8976 --- [spring-boot-mini-projet] [           main] com.example.booking.BookingApplication   : Started BookingApplication in 5.905 seconds (process running for 6.358)
+2026-06-03T20:03:27.159+01:00  INFO 8976 --- [spring-boot-mini-projet] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-03T20:03:27.159+01:00  INFO 8976 --- [spring-boot-mini-projet] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-06-03T20:03:27.160+01:00  INFO 8976 --- [spring-boot-mini-projet] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms

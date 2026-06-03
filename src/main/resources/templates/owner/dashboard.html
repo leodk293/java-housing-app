@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owner Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<header th:replace="~{fragments/header :: siteHeader}"></header>
+<main class="page">
+    <section class="section-title">
+        <h1 th:text="${'Welcome, ' + owner.name}">Welcome</h1>
+        <p>Create listings, edit details and availability, and monitor confirmed tenant bookings.</p>
+    </section>
+
+    <section>
+        <div class="actions" style="margin-bottom: 16px;">
+            <a class="button" th:href="@{/owner/accommodations/new}">Add accommodation</a>
+        </div>
+        <div class="grid">
+            <article class="card" th:each="accommodation : ${accommodations}">
+                <img class="property-image" th:if="${accommodation.picturePath}" th:src="${accommodation.picturePath}" alt="Accommodation picture">
+                <div class="placeholder-image" th:unless="${accommodation.picturePath}">No picture</div>
+                <div class="card-body">
+                    <h2 th:text="${accommodation.name}">Listing</h2>
+                    <p class="price" th:text="${'$' + accommodation.price + ' / night'}">$80 / night</p>
+                    <p class="muted">
+                        <span th:text="${accommodation.availableFrom}">from</span>
+                        to
+                        <span th:text="${accommodation.availableTo}">to</span>
+                    </p>
+                    <div class="actions">
+                        <a class="button secondary" th:href="@{/owner/accommodations/{id}/edit(id=${accommodation.id})}">Edit</a>
+                        <form th:action="@{/owner/accommodations/{id}/delete(id=${accommodation.id})}" method="post">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                            <button class="danger" type="submit">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="panel" style="margin-top: 24px;">
+        <h2>Confirmed tenant bookings</h2>
+        <p class="muted" th:if="${#lists.isEmpty(bookings)}">No confirmed bookings yet.</p>
+        <div class="table-wrap" th:unless="${#lists.isEmpty(bookings)}">
+            <table>
+                <thead>
+                <tr>
+                    <th>Tenant</th>
+                    <th>Email</th>
+                    <th>Accommodation</th>
+                    <th>Confirmed</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="booking : ${bookings}">
+                    <td th:text="${booking.tenant.name}">Tenant</td>
+                    <td th:text="${booking.tenant.email}">tenant@example.com</td>
+                    <td th:text="${booking.accommodation.name}">Listing</td>
+                    <td th:text="${booking.confirmedAt}">Date</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>
